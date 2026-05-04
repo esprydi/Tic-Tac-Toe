@@ -1,0 +1,79 @@
+.title {
+    text-align: center;
+    margin: 0 0 8px 0;
+}
+
+:root {
+    --cell-size: min(22vmin, 120px);
+    --line-color: #222;
+    --bg: #f3f4f6;
+    --board-gap: 2px;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    margin: 0;
+    padding: 24px;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app {
+    width: 100%;
+    max-width: 520px;
+}
+
+.result {
+    text-align: center;
+    font-size: 1.1rem;
+    margin: 10px 0 14px 0;
+}
+
+.play-again{
+    display: inline-block;
+    margin: 0 auto 18px auto;
+    padding: 8px 14px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    background: #111;
+    color: #fff;
+    border-radius: 6px;
+}
+
+#gameboard {
+    display: grid;
+    grid-template-columns: repeat(3, var(--cell-size));
+    grid-auto-rows: var(--cell-size);
+    gap: var(--board-gap);
+    margin: 0 auto;
+    background: var(--line-color);
+    padding: var(--board-gap);
+    width: fit-content;
+}
+
+.cell {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--cell-size) * 0.45);
+    cursor: pointer;
+    user-select: none;
+    background: #fff;
+}
+
+.cell:focus {
+    outline: 3px solid rgba(0,128,128,0.15);
+}
+
+.cell:hover { background: #fafafa; }
+
+.cell.x { color: #d33; }
+.cell.o { color: #1765d1; }
